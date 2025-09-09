@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudDevOps Simple</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .tagline {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card li:last-child {
+            border-bottom: none;
+        }
+        
+        .card i {
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        .deployment {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .deployment h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .deploy-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .deploy-btn:hover {
+            background: #2980b9;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .cloud-animation {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CloudDevOps Simple</h1>
+            <p class="tagline">A basic demonstration of cloud computing and DevOps concepts</p>
+        </header>
+        
+        <div class="cloud-animation">
+            <i class="fas fa-cloud"></i>
+            <i class="fas fa-server"></i>
+            <i class="fas fa-code-branch"></i>
+            <i class="fas fa-rocket"></i>
+            <i class="fas fa-database"></i>
+        </div>
+        
+        <div class="main-content">
+            <div class="card">
+                <h2>Cloud Computing</h2>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Scalable infrastructure</li>
+                    <li><i class="fas fa-check-circle"></i> Pay-as-you-go pricing</li>
+                    <li><i class="fas fa-check-circle"></i> Global accessibility</li>
+                    <li><i class="fas fa-check-circle"></i> Automated backups</li>
+                    <li><i class="fas fa-check-circle"></i> High availability</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>DevOps Practices</h2>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Continuous Integration</li>
+                    <li><i class="fas fa-check-circle"></i> Continuous Deployment</li>
+                    <li><i class="fas fa-check-circle"></i> Infrastructure as Code</li>
+                    <li><i class="fas fa-check-circle"></i> Automated testing</li>
+                    <li><i class="fas fa-check-circle"></i> Monitoring and logging</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Benefits</h2>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Faster deployment</li>
+                    <li><i class="fas fa-check-circle"></i> Improved collaboration</li>
+                    <li><i class="fas fa-check-circle"></i> More reliable releases</li>
+                    <li><i class="fas fa-check-circle"></i> Efficient resource usage</li>
+                    <li><i class="fas fa-check-circle"></i> Rapid scalability</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="deployment">
+            <h2>Simulated Deployment</h2>
+            <button class="deploy-btn" onclick="simulateDeployment()">
+                <i class="fas fa-rocket"></i> Deploy Now
+            </button>
+            
+            <div id="status" class="status"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Simple Cloud Computing & DevOps Demo | Made with HTML, CSS, and JavaScript</p>
+    </footer>
+
+    <script>
+        function simulateDeployment() {
+            const statusDiv = document.getElementById('status');
+            const btn = document.querySelector('.deploy-btn');
+            
+            // Disable button during deployment
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-cog fa-spin"></i> Deploying...';
+            
+            // Show loading status
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status loading';
+            statusDiv.innerHTML = 'Step 1: Building application...';
+            
+            // Simulate deployment process with steps
+            setTimeout(() => {
+                statusDiv.innerHTML = 'Step 2: Running tests...';
+            }, 1500);
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = 'Step 3: Packaging for deployment...';
+            }, 3000);
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = 'Step 4: Deploying to cloud server...';
+            }, 4500);
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = 'Step 5: Verifying deployment...';
+            }, 6000);
+            
+            // Final success message
+            setTimeout(() => {
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = 'Deployment successful! Your application is now live on the cloud.';
+                
+                // Reset button
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-rocket"></i> Deploy Now';
+            }, 7500);
+        }
+        
+        // Simple cloud animation
+        const cloudIcons = document.querySelectorAll('.cloud-animation i');
+        setInterval(() => {
+            cloudIcons.forEach(icon => {
+                icon.style.transform = `translateY(${Math.random() * 10 - 5}px)`;
+            });
+        }, 2000);
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudDevOps Simple</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .tagline {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card li:last-child {
+            border-bottom: none;
+        }
+        
+        .card i {
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        .deployment {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .deployment h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .deploy-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .deploy-btn:hover {
+            background: #2980b9;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .cloud-animation {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CloudDevOps Simple</h1>
+            <p class="tagline">A basic demonstration of cloud computing and DevOps concepts</p>
+        </header>
+        
+        <div class="cloud-animation">
+            <i class="fas fa-cloud"></i>
+            <i class="fas fa-server"></i>
+            <i class="fas fa-code-branch"></i>
+            <i class="fas fa-rocket"></i>
+            <i class="fas fa-database"></i>
+        </div>
+        
+        <div class="main-content">
+            <div class="card">
+                <h2>Cloud Computing</h2>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Scalable infrastructure</li>
+                    <li><i class="fas fa-check-circle"></i> Pay-as-you-go pricing</li>
+                    <li><i class="fas fa-check-circle"></i> Global accessibility</li>
+                    <li><i class="fas fa-check-circle"></i> Automated backups</li>
+                    <li><i class="fas fa-check-circle"></i> High availability</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>DevOps Practices</h2>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Continuous Integration</li>
+                    <li><i class="fas fa-check-circle"></i> Continuous Deployment</li>
+                    <li><i class="fas fa-check-circle"></i> Infrastructure as Code</li>
+                    <li><i class="fas fa-check-circle"></i> Automated testing</li>
+                    <li><i class="fas fa-check-circle"></i> Monitoring and logging</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Benefits</h2>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Faster deployment</li>
+                    <li><i class="fas fa-check-circle"></i> Improved collaboration</li>
+                    <li><i class="fas fa-check-circle"></i> More reliable releases</li>
+                    <li><i class="fas fa-check-circle"></i> Efficient resource usage</li>
+                    <li><i class="fas fa-check-circle"></i> Rapid scalability</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="deployment">
+            <h2>Simulated Deployment</h2>
+            <button class="deploy-btn" onclick="simulateDeployment()">
+                <i class="fas fa-rocket"></i> Deploy Now
+            </button>
+            
+            <div id="status" class="status"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Simple Cloud Computing & DevOps Demo | Made with HTML, CSS, and JavaScript</p>
+    </footer>
+
+    <script>
+        function simulateDeployment() {
+            const statusDiv = document.getElementById('status');
+            const btn = document.querySelector('.deploy-btn');
+            
+            // Disable button during deployment
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-cog fa-spin"></i> Deploying...';
+            
+            // Show loading status
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status loading';
+            statusDiv.innerHTML = 'Step 1: Building application...';
+            
+            // Simulate deployment process with steps
+            setTimeout(() => {
+                statusDiv.innerHTML = 'Step 2: Running tests...';
+            }, 1500);
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = 'Step 3: Packaging for deployment...';
+            }, 3000);
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = 'Step 4: Deploying to cloud server...';
+            }, 4500);
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = 'Step 5: Verifying deployment...';
+            }, 6000);
+            
+            // Final success message
+            setTimeout(() => {
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = 'Deployment successful! Your application is now live on the cloud.';
+                
+                // Reset button
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-rocket"></i> Deploy Now';
+            }, 7500);
+        }
+        
+        // Simple cloud animation
+        const cloudIcons = document.querySelectorAll('.cloud-animation i');
+        setInterval(() => {
+            cloudIcons.forEach(icon => {
+                icon.style.transform = `translateY(${Math.random() * 10 - 5}px)`;
+            });
+        }, 2000);
+    </script>
+</body>
+</html>
